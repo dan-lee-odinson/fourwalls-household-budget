@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fourwalls household budget</title>
+<meta name="description" content="A household budget book that runs in your browser: plan the month, log spending, track bills, save for goals, pay off debt and split shared costs fairly.">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='5' fill='%23ffe45c'/%3E%3Cpath d='M9 22V13l7-5 7 5v9' fill='none' stroke='%2316181d' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link id="site-styles" rel="stylesheet" href="style.css">
+<script id="site-shell" type="module" src="main.js"></script>
+</head>
+<body>
+<a id="skip-link" class="skip-link" href="#page">Skip to the page</a>
+
+<nav id="site-nav" class="site-nav" aria-label="Pages">
+  <a id="brand" class="brand" href="#/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 22V13l7-5 7 5v9"/></svg></span>Fourwalls</a>
+  <a id="nav-overview" data-route="overview" href="#/"><svg><use href="#icon-overview"/></svg>Overview</a>
+  <a id="nav-budget" data-route="budget" href="#/budget"><svg><use href="#icon-budget"/></svg>Budget planner</a>
+  <a id="nav-spending" data-route="spending" href="#/spending"><svg><use href="#icon-spending"/></svg>Spending</a>
+  <a id="nav-import" data-route="import" href="#/import"><svg><use href="#icon-import"/></svg>Import a statement</a>
+  <a id="nav-bills" data-route="bills" href="#/bills"><svg><use href="#icon-bills"/></svg>Bills calendar</a>
+  <a id="nav-goals" data-route="goals" href="#/goals"><svg><use href="#icon-goals"/></svg>Savings goals</a>
+  <a id="nav-debts" data-route="debts" href="#/debts"><svg><use href="#icon-debts"/></svg>Debt payoff</a>
+  <a id="nav-split" data-route="split" href="#/split"><svg><use href="#icon-split"/></svg>Fair split</a>
+  <a id="nav-guides" data-route="guides" href="#/guides"><svg><use href="#icon-guides"/></svg>Guides</a>
+  <a id="nav-data" class="site-nav-foot" data-route="menu" href="#/menu">Your data stays in this browser. Back up or reset it</a>
+</nav>
+
+<header id="top-bar" class="top-bar">
+  <h1 id="page-title">Overview</h1>
+  <div id="month-stepper" class="month-stepper">
+    <button type="button" data-step="-1" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
+    <strong id="month-name" aria-live="polite"></strong>
+    <button type="button" data-step="1" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button>
+    <button type="button" id="this-month" class="text-button" hidden>Back to this month</button>
+  </div>
+  <a id="add-transaction" class="button" href="#/spending/add">Add a transaction</a>
+</header>
+
+<main id="page" class="page" tabindex="-1"></main>
+
+<nav id="tab-bar" class="tab-bar" aria-label="Main pages">
+  <a id="tab-overview" data-route="overview" href="#/"><svg><use href="#icon-overview"/></svg>Overview</a>
+  <a id="tab-budget" data-route="budget" href="#/budget"><svg><use href="#icon-budget"/></svg>Budget</a>
+  <a id="tab-spending" data-route="spending" href="#/spending"><svg><use href="#icon-spending"/></svg>Spending</a>
+  <a id="tab-bills" data-route="bills" href="#/bills"><svg><use href="#icon-bills"/></svg>Bills</a>
+  <a id="tab-more" data-route="menu import goals debts split guides" href="#/menu"><svg><use href="#icon-menu"/></svg>More</a>
+</nav>
+
+<svg class="icon-sheet" aria-hidden="true">
+  <symbol id="icon-overview" viewBox="0 0 24 24"><path d="M4 19V10l8-6 8 6v9"/><path d="M9 19v-5h6v5"/></symbol>
+  <symbol id="icon-budget" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></symbol>
+  <symbol id="icon-spending" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><path d="M18 15v5M15.5 17.5h5"/></symbol>
+  <symbol id="icon-import" viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4"/><path d="M5 15v4h14v-4"/></symbol>
+  <symbol id="icon-bills" viewBox="0 0 24 24"><path d="M4 6h16v14H4z"/><path d="M4 10h16M8 3v4M16 3v4M8 14h3"/></symbol>
+  <symbol id="icon-goals" viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 5h11l-2.5 4L17 13H6"/></symbol>
+  <symbol id="icon-debts" viewBox="0 0 24 24"><path d="M4 6l6 6 4-4 6 8"/><path d="M20 11v5h-5"/></symbol>
+  <symbol id="icon-split" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M5 8h14M7 8l-3 7h6zM17 8l-3 7h6z"/></symbol>
+  <symbol id="icon-guides" viewBox="0 0 24 24"><path d="M5 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H5zM19 5h-4a2 2 0 0 0-2 2"/><path d="M13 19a2 2 0 0 1 2-2h4V5"/></symbol>
+  <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></symbol>
+</svg>
+
+<noscript><p class="page">Fourwalls keeps the budget in your browser and needs JavaScript switched on to do its sums.</p></noscript>
+</body>
+</html>

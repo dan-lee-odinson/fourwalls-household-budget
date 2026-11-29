@@ -1,0 +1,11 @@
+# The hand-in's output and pictures taken while building
+out/
+tmp-shots/
+
+# Import test files that tools/fixtures/make-fixtures.mjs builds
+tools/fixtures/statement.pdf
+tools/fixtures/statement.png
+tools/fixtures/statement.jpg
+tools/fixtures/scan.html
+tools/fixtures/scan.pdf
+tools/fixtures/card.xlsx
